@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biblioteca Romántica</title>
+
+<style>
+
+/* FONDO TIPO CARTA ANTIGUA */
+body{
+margin:0;
+font-family:"Georgia", serif;
+background:
+linear-gradient(rgba(255,248,240,0.9), rgba(255,248,240,0.9)),
+url("https://images.unsplash.com/photo-1455885666463-6c0f9f3f1b1f");
+background-size:cover;
+background-attachment:fixed;
+color:#3b2f2f;
+}
+
+/* ENCABEZADO */
+header{
+text-align:center;
+padding:30px;
+font-size:38px;
+font-style:italic;
+color:#8b1e2b;
+background:rgba(255,235,220,0.8);
+border-bottom:3px solid #8b1e2b;
+}
+
+/* DECORACIÓN */
+.decor{
+text-align:center;
+font-size:22px;
+margin-top:-10px;
+}
+
+/* CONTENEDOR LIBROS */
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+/* LIBRO EN FORMATO VERTICAL (BIBLIOTECA) */
+.book{
+display:flex;
+flex-direction:column;
+background:rgba(255, 245, 235, 0.95);
+border-left:6px solid #8b1e2b;
+margin-bottom:20px;
+padding:15px 20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+border-radius:10px;
+transition:0.3s;
+}
+
+.book:hover{
+transform:scale(1.01);
+}
+
+/* TITULO */
+h2{
+margin:0;
+color:#8b1e2b;
+font-size:22px;
+font-style:italic;
+}
+
+/* INFO */
+small{
+color:#6b4c4c;
+}
+
+/* SINOPSIS */
+p{
+margin-top:10px;
+line-height:1.5;
+}
+
+/* BOTÓN */
+button{
+margin-top:10px;
+padding:10px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+background:#8b1e2b;
+color:white;
+font-weight:bold;
+width:200px;
+}
+
+button:hover{
+background:#5e121a;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>🌹 Biblioteca Romántica Antigua 🌹</header>
+<div class="decor">📜 ✉️ 🌹 ✉️ 📜</div>
+
+<div class="container" id="lista"></div>
+
+<script>
+
+const libros = [
+
+{
+titulo:"El mapa de los anhelos",
+autor:"Alice Kellen",
+anio:"2022",
+desc:"Una historia sobre dos personas que buscan sanar heridas del pasado mientras descubren el amor y la importancia de los sueños personales.",
+link:"https://avifyshop.com/cr/elmapadelosanhelosalicekellen.html"
+},
+
+{
+titulo:"Orgullo y prejuicio",
+autor:"Jane Austen",
+anio:"1813",
+desc:"Elizabeth Bennet y Mr. Darcy viven un romance lleno de orgullo, malentendidos y crecimiento personal en la sociedad inglesa.",
+link:"https://librerialannister.com/product/orgullo-y-prejuicio-3/"
+},
+
+{
+titulo:"Sentido y sensibilidad",
+autor:"Jane Austen",
+anio:"1811",
+desc:"Dos hermanas enfrentan el amor y las dificultades de la vida tras la pérdida de su padre, equilibrando razón y emoción.",
+link:"https://www.akal.com/libro/sentido-y-sensibilidad-edicion-anotada_55105/"
+},
+
+{
+titulo:"Cartas a los perdidos",
+autor:"Brigid Kemmerer",
+anio:"2017",
+desc:"Dos adolescentes conectan a través de cartas dejadas en un cementerio, sin imaginar cómo sus vidas cambiarán.",
+link:"https://www.oceano.com.ec/online/index.php?id_product=10797&controller=product"
+},
+
+{
+titulo:"El día que dejó de nevar en Alaska",
+autor:"Alice Kellen",
+anio:"2017",
+desc:"Una joven marcada por su pasado encuentra una segunda oportunidad en Alaska, donde el amor cambia su vida.",
+link:"https://www.encantadalibros.ar/productos/el-dia-que-dejo-de-nevar-en-alaska-alice-kellen-edicion-tapa-dura-pocket/"
+},
+
+{
+titulo:"Si fuéramos eternos",
+autor:"Emma Gil",
+anio:"Contemporáneo",
+desc:"Un amor intenso que desafía el tiempo, las decisiones y el destino de dos personas que se aman profundamente.",
+link:"https://www.planetadelibros.us/libro-si-fueramos-eternos/443039"
+},
+
+{
+titulo:"El arte de ser nosotros",
+autor:"Inma Rubiales",
+anio:"2022",
+desc:"Dos jóvenes con heridas emocionales descubren que el amor puede ser una forma de sanar y volver a empezar.",
+link:"https://escritoras.com/libros/si-fueramos-eternos"
+},
+
+{
+titulo:"Mejor que en las películas",
+autor:"Lynn Painter",
+anio:"2021",
+desc:"Una historia divertida sobre el amor real comparado con las expectativas que tenemos de él.",
+link:"https://www.amazon.com"
+}
+
+];
+
+function render(){
+
+let cont=document.getElementById("lista");
+cont.innerHTML="";
+
+libros.forEach(l=>{
+
+let div=document.createElement("div");
+div.className="book";
+
+div.innerHTML=`
+<h2>${l.titulo}</h2>
+<small>Autor: ${l.autor} • Año: ${l.anio}</small>
+
+<p>${l.desc}</p>
+
+<button onclick="window.open('${l.link}','_blank')">
+📖 Ir a comprar
+</button>
+`;
+
+cont.appendChild(div);
+});
+
+}
+
+render();
+
+</script>
+
+</body>
+</html>
